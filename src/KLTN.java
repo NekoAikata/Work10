@@ -1,4 +1,6 @@
-public class KLTN<T,V>{
+import java.util.Objects;
+
+public class KLTN<T extends CanPrint,V extends CanPrint> implements Comparable<KLTN>, CanPrint {
     private String name;
     private T student;
     private V mentor;
@@ -31,5 +33,13 @@ public class KLTN<T,V>{
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public int compareTo(KLTN o) {
+        return name.compareTo(o.getName());
+    }
+
+    public void print() {
+        System.out.println(name);
     }
 }

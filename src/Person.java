@@ -1,4 +1,4 @@
-public abstract class Person {
+public abstract class Person implements CanPrint {
     private String fullname;
     private String email;
 
@@ -31,5 +31,9 @@ public abstract class Person {
 
     public void setFullname(String fullname) {
         this.fullname = fullname;
+    }
+
+    public void print() {
+        System.out.println(fullname);
     }
 }
